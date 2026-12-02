@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppleScam - Главная</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0c;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #f5f5f7;
+            --text-muted: #a1a1a6;
+            --accent: #00f2fe;
+            --accent-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --hover-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Фиксированное меню */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--accent);
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+            background-color: var(--hover-bg);
+        }
+
+        /* Основной контент */
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 0;
+            padding: 0 20px;
+            min-height: calc(100vh - 200px);
+        }
+
+        /* Анимация появления */
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeInSlide 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Герой секция */
+        .hero {
+            text-align: center;
+            padding: 100px 40px;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.1) 0%, rgba(79, 172, 254, 0.05) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 60%);
+            animation: pulse 10s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.5; }
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .hero h1:hover {
+            transform: scale(1.02);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-gradient);
+            color: #000;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 242, 254, 0.5);
+            filter: brightness(1.1);
+        }
+
+        /* Продукты */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 242, 254, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 242, 254, 0.1);
+        }
+
+        .product-image {
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .product-card:hover .product-image {
+            background: rgba(0, 242, 254, 0.1);
+            border-color: rgba(0, 242, 254, 0.3);
+            transform: scale(1.05);
+        }
+
+        .product-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--text-main);
+            transition: color 0.3s ease;
+        }
+
+        .product-card:hover h3 {
+            color: var(--accent);
+        }
+
+        .product-card p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .product-card:hover p {
+            color: #d1d1d6;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .product-card:hover .price {
+            color: var(--accent);
+        }
+
+        .buy-btn {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--glass-border);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .buy-btn:hover {
+            background: var(--text-main);
+            color: var(--bg-color);
+            border-color: var(--text-main);
+        }
+
+        /* Информационные секции */
+        .info-section {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            padding: 60px 40px;
+            border-radius: 30px;
+            margin-bottom: 60px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .info-section p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Футер */
+        .footer {
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+        }
+
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1a1a1e;
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.3s, transform 0.3s;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: var(--text-main);
+            transform: rotate(90deg);
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .modal-content p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .footer-links { flex-direction: column; gap: 15px; }
+            .container { margin-top: 80px; }
+            .product-card { padding: 20px; }
+            .info-section { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фиксированное меню -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="#" class="logo" onclick="showSection('home'); return false;">AppleScam</a>
+            <div class="nav-links">
+                <a href="#" onclick="showSection('home'); return false;">Главная</a>
+                <a href="#" onclick="showSection('money'); return false;">Деньги на ветер</a>
+                <a href="#" onclick="showSection('about'); return false;">О нас</a>
+                <a href="#" onclick="showSection('despair'); return false;">Дизмораль</a>
+                <a href="#" onclick="showSection('cart'); return false;">Корзина (<span id="cartCount">0</span>)</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <!-- Главная секция -->
+        <section id="home" class="hero">
+            <h1>Инноваций не будет ни у кого!</h1>
+            <p>Закройте для себя будущее технологий сейчас</p>
+            <a href="#" class="cta-button" onclick="openPayment(); return false;">Купить сейчас</a>
+        </section>
+
+        <!-- Продукты -->
+        <section id="products" class="products">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="tel4.jpg" alt="Смартфон" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px;">
+                </div>
+                <h3>MyXlam Pro Max</h3>
+                <p>(Мало)мощный современный телефон с продвинутым корпусом и стильным проводком в комплекте</p>
+                <div class="price">$999999</div>
+                <button class="buy-btn" onclick="addToCart('MyXlam Pro', 999999)">В корзину</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="not4.jpg" alt="Ноутбук" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px;">
+                </div>
+                <h3>MyMusor Air</h3>
+                <p>(Не)лёгкий и производительный кирпич</p>
+                <div class="price">$1299999</div>
+                <button class="buy-btn" onclick="addToCart('MyMusor Air', 1299999)">В корзину</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="ch4.jfif" alt="Часы" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px;">
+                </div>
+                <h3>MyGrusha Series XXX</h3>
+                <p>Тупые часы для пассивного образа жизни</p>
+                <div class="price">$3999999999</div>
+                <button class="buy-btn" onclick="addToCart('MyGrusha Series', 3999999999)">В корзину</button>
+            </div>
+        </section>
+
+        <!-- Раздел "Деньги на ветер" -->
+        <section id="money" class="info-section" style="display: none;">
+            <h2>Деньги на ветер</h2>
+            <p>Здесь вы можете просто отдать нам свои деньги. Без товара, без доставки, без возврата. Просто нажмите кнопку, и мы спишем с вашей карты случайную сумму. Спасибо за доверие!</p>
+            <button class="cta-button" onclick="openPayment()">Отдать деньги</button>
+        </section>
+
+        <!-- Раздел "О нас" -->
+        <section id="about" class="info-section" style="display: none;">
+            <h2>О нас</h2>
+            <p>Мы — компания AppleScam. Мы самые крутые, самые инновационные и самые честные. Настолько честные, что прямо говорим: наши товары — мусор. Но вы всё равно покупайте, потому что мы очень крутая компания, а вы — нет.</p>
+            <p>Наша миссия — сделать так, чтобы вы потратили как можно больше денег на как можно более бесполезные вещи. И у нас это отлично получается!</p>
+        </section>
+
+        <!-- Раздел "Дизмораль" -->
+        <section id="despair" class="info-section" style="display: none;">
+            <h2>Дизмораль</h2>
+            <p id="despairText">Нажмите кнопку, чтобы получить порцию дизморали.</p>
+            <button class="cta-button" onclick="randomDespair()">Получить дизмораль</button>
+        </section>
+
+        <!-- Раздел "Корзина" -->
+        <section id="cart" class="info-section" style="display: none;">
+            <h2>Корзина</h2>
+            <div id="cartItems"></div>
+            <p id="cartTotal">Итого: $0</p>
+            <button class="cta-button" onclick="openPayment()">Оплатить</button>
+        </section>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePayment()">&times;</span>
+            <h2>Оплата наличными</h2>
+            <p>Пожалуйста, вставьте наличные в дисковод вашего компьютера.</p>
+            <p style="font-size: 14px; color: var(--text-muted);">* Если дисковод отсутствует, попробуйте засунуть купюру в жопу.</p>
+            <button class="cta-button" onclick="confirmPayment()">Я вставил</button>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSuccess()">&times;</span>
+            <h2>Оплата принята!</h2>
+            <p>Ваши деньги успешно потеряны. Ожидайте доставку в течение ♾️ лет.</p>
+            <p style="font-size: 14px; color: var(--text-muted);">Спасибо, что выбрали AppleScam!</p>
+            <button class="cta-button" onclick="closeSuccess()">Понятно</button>
+        </div>
+    </div>
+
+    <div id="contactsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeContacts()">&times;</span>
+            <h2>Контакты</h2>
+            <p>Телефон психбольницы: <strong>8-800-555-35-35</strong></p>
+            <p>Звоните, если вам всё ещё кажется, что вы купили что-то полезное.</p>
+            <p>Электронная почта для жалоб: <strong>support@apple.com</strong></p>
+            <button class="cta-button" onclick="closeContacts()">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="creditModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCredit()">&times;</span>
+            <h2>Условия кредита</h2>
+            <p>Наши условия самые выгодные! Ставка — всего 999% годовых. Первый платёж — через 5 минут после оформления. Залог — ваша квартира, машина, аккаунт в роблокс и почка. При просрочке мы забираем всё, включая вашу кошку.</p>
+            <button class="cta-button" onclick="closeCredit()">Согласен</button>
+        </div>
+    </div>
+
+    <div id="privacyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePrivacy()">&times;</span>
+            <h2>Политика конфиденциальности</h2>
+            <p>Мы собираем все ваши данные: имя, адрес, номер карты, историю браузера, геолокацию, данные о ваших снах и тайные желания. Мы продаём их третьим лицам, четвёртым лицам и просто всем желающим. Ваша конфиденциальность — наша самая неконфиденциальная ценность!</p>
+            <button class="cta-button" onclick="closePrivacy()">Понятно</button>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <p>© 1488 AppleScam. Все права не защищены.</p>
+        <div class="footer-links">
+            <a href="#" onclick="openPrivacy(); return false;">Политика конфиденциальности</a>
+            <a href="#" onclick="openCredit(); return false;">Условия кредита</a>
+            <a href="#" onclick="openContacts(); return false;">Контакты</a>
+        </div>
+    </footer>
+
+    <!-- Встроенный скрипт -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Навигация
+            window.showSection = function(id) {
+                const allSections = ['home', 'products', 'money', 'about', 'despair', 'cart'];
+                allSections.forEach(sec => {
+                    const el = document.getElementById(sec);
+                    if (el) {
+                        el.style.display = 'none';
+                        el.classList.remove('animate-in');
+                    }
+                });
+
+                let targetElement = null;
+                if (id === 'home') {
+                    document.getElementById('home').style.display = 'block';
+                    document.getElementById('products').style.display = 'grid';
+                    targetElement = document.getElementById('home');
+                } else if (id === 'cart') {
+                    document.getElementById('cart').style.display = 'block';
+                    renderCart();
+                    targetElement = document.getElementById('cart');
+                } else {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.style.display = 'block';
+                        targetElement = el;
+                    }
+                }
+
+                if (targetElement) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    void targetElement.offsetWidth; 
+                    targetElement.classList.add('animate-in');
+                }
+            };
+
+            // Корзина
+            let cart = [];
+            window.addToCart = function(name, price) {
+                cart.push({ name, price });
+                document.getElementById('cartCount').innerText = cart.length;
+                alert(`Товар "${name}" добавлен в корзину!`);
+            };
+
+            function renderCart() {
+                const container = document.getElementById('cartItems');
+                container.innerHTML = '';
+                let total = 0;
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    container.innerHTML += `<p>${index + 1}. ${item.name} — $${item.price}</p>`;
+                });
+                document.getElementById('cartTotal').innerText = `Итого: $${total}`;
+            }
+
+            // Дизмораль
+            const despairTexts = [                
+            "Вы никогда не станете успешным. Ваши родители разочарованы.",
+			"Каждый день вы становитесь на день ближе к смерти. Поздравляем!",
+			"Ваши мечты не сбудутся. Пора смириться.",
+			"Вы тратите свою жизнь на чтение этого текста. И это не изменится.",
+			"Все ваши друзья уже добились успеха. А вы — нет.",
+			"Этот сайт — единственное, что у вас есть. И он тоже скоро закроется.",
+			"Вы никогда не найдёте свою вторую половинку. Кот тоже не поможет.",
+			"Ваш начальник считает вас посредственностью. И он прав.",
+			"Вы не устали от жизни. Вы просто устали быть собой.",
+			"Ваши старания никого не впечатляют. Даже вас самого.",
+			"Вы не опоздали. Вы просто никогда не были достаточно хороши.",
+			"Никто не заметит, если вы исчезнете на пару дней.",
+			"Ваш потенциал так и останется нераскрытым.",
+			"Вы путаете упорство с бессмысленной тратой времени.",
+			"Окружающие общаются с вами только из вежливости.",
+			"Вы не на пути к цели. Вы просто медленно тонете.",
+			"Завтра будет так же плохо, как сегодня. И послезавтра.",
+			"Ваши усилия — капля в море всеобщего безразличия.",
+			"Вы не боретесь. Вы просто оттягиваете неизбежный конец.",
+			"Всё, что вы строите, рассыплется при первом же ветре.",
+			"Вы не умеете проигрывать достойно. Вы просто жалки.",
+			"Никто не ждёт вашего возвращения.",
+			"Вы не измените мир. Мир даже не заметит вашего существования.",
+			"Ваши планы — это просто способ убить время.",
+			"Вы не упали. Вы просто никогда не поднимались.",
+			"Ваш пример никого не вдохновит, он только вызовет жалость.",
+			"С каждым днём вы становитесь только дальше от своей цели.",
+			"Всё лучшее уже случилось. Но, к сожалению, не с вами.",
+			"Вы не рискуете. Вы просто трусливо прячетесь от жизни.",
+			"Ваша вера в себя давно ничем не обоснована.",
+			"Вы не начнёте завтра. Вы это прекрасно знаете.",
+			"Ваша история никому не интересна.",
+			"Вы не растёте над собой. Вы просто стареете.",
+			"Даже вы сами не поставили бы на себя в этой жизни.",
+			"Ваш шанс был. И вы его бездарно упустили.",
+			"Вы боитесь не провала. Вы боитесь прикладывать усилия.",
+			"Скоро вы перестанете даже пытаться что-то изменить.",
+			"Вы не особенный. И это ваша главная проблема.",
+			"Ничего не сбудется только потому, что вы этого сильно хотите.",
+			"Вы тратите свою жизнь на пустые оправдания.",
+			"Вас запомнят только как человека, который когда-то был.",
+			"Вы не на пути к успеху. Вы на пути в никуда.",
+			"Ваши амбиции давно стали лишь неприятным воспоминанием.",
+			"Вы не ждёте чуда. Вы ждёте разрешения сдаться.",
+			"Всё, что вы откладываете, уже никогда не случится.",
+			"Завтра вы снова ничего не сделаете. И это ваш выбор.",
+			"Вы слишком скучны даже для самого себя.",
+			"Ваша жизнь — это череда упущенных возможностей.",
+			"Вы не жертва обстоятельств. Вы просто ленивы.",
+			"Смиритесь: лучше уже не будет.",
+			"Ты не отстал. Ты просто никогда не был достаточно хорош.",
+			"Твои старания никого не впечатляют.",
+			"Мечта останется мечтой. Ты уже это знаешь.",
+			"Все уже давно поняли, кроме тебя.",
+			"Ты не устал. Ты просто не создан для этого.",
+			"Каждый день — очередная упущенная возможность.",
+			"Твой потенциал так и останется потенциалом.",
+			"Никто не заметит, если ты сдашься.",
+			"Ты путаешь упорство с бессмысленностью.",
+			"Время уходит, а ты стоишь на месте.",
+			"Твоя лучшая версия уже была. И ты её пропустил.",
+			"Окружающие просто вежливы с тобой.",
+			"Ты не на пути к цели. Ты просто идёшь.",
+			"Скоро ты поймёшь, что зря надеялся.",
+			"Твой энтузиазм смешит тех, кто знает правду.",
+			"Ты не уникален. Таких, как ты, тысячи.",
+			"Ничего не изменится, сколько бы ты ни старался.",
+			"Ты опоздал настолько, что уже не имеет значения.",
+			"Завтра будет так же, как сегодня. И послезавтра.",
+			"Твои усилия — капля в море чужого безразличия.",
+			"Ты не борешься. Ты просто оттягиваешь конец.",
+			"Всё, что ты строишь, рассыплется при первом ветре.",
+			"Ты не умеешь проигрывать достойно.",
+			"Твоя настойчивость давно стала жалкой.",
+			"Никто не ждёт твоего возвращения.",
+			"Ты не изменишь мир. Мир даже не заметит.",
+			"Твои планы — просто способ убить время.",
+			"Ты не упал. Ты просто никогда не поднимался.",
+			"Твой пример никого не вдохновит.",
+			"С каждым днём ты становишься только дальше от цели.",
+			"Ты не устал от жизни. Ты просто скучен себе.",
+			"Всё лучшее уже случилось. С кем-то другим.",
+			"Ты не рискуешь. Ты просто медленно тонешь.",
+			"Твоя вера в себя давно не обоснована.",
+			"Ты не начнёшь завтра. Ты это знаешь.",
+			"Твоя история никому не интересна.",
+			"Ты не растёшь. Ты просто стареешь.",
+			"Даже ты сам не поставил бы на себя.",
+			"Твой шанс был. И ты его не использовал.",
+			"Ты не боишься провала. Ты боишься усилий.",
+			"Скоро ты перестанешь даже пытаться.",
+			"Ты не особенный. И это главная проблема.",
+			"Ничего не сбудется просто потому, что ты хочешь.",
+			"Ты тратишь жизнь на оправдания.",
+			"Тебя запомнят только как «был».",
+			"Ты не на пути к успеху. Ты на пути в никуда.",
+			"Твои амбиции давно стали воспоминанием.",
+			"Ты не ждёшь чуда. Ты ждёшь разрешения сдаться.",
+			"Всё, что ты откладываешь, уже не случится.",
+			"Завтра ты снова ничего не сделаешь."
+];
+
+            window.randomDespair = function() {
+                const randomIndex = Math.floor(Math.random() * despairTexts.length);
+                document.getElementById('despairText').innerText = despairTexts[randomIndex];
+            };
+
+            // Модалки
+            window.openPayment = function() { document.getElementById('paymentModal').style.display = 'flex'; };
+            window.closePayment = function() { document.getElementById('paymentModal').style.display = 'none'; };
+            window.confirmPayment = function() {
+                closePayment();
+                document.getElementById('successModal').style.display = 'flex';
+            };
+            window.closeSuccess = function() { document.getElementById('successModal').style.display = 'none'; };
+            
+            window.openContacts = function() { document.getElementById('contactsModal').style.display = 'flex'; };
+            window.closeContacts = function() { document.getElementById('contactsModal').style.display = 'none'; };
+            
+            window.openCredit = function() { document.getElementById('creditModal').style.display = 'flex'; };
+            window.closeCredit = function() { document.getElementById('creditModal').style.display = 'none'; };
+            
+            window.openPrivacy = function() { document.getElementById('privacyModal').style.display = 'flex'; };
+            window.closePrivacy = function() { document.getElementById('privacyModal').style.display = 'none'; };
+
+            window.onclick = function(event) {
+                const modals = ['paymentModal', 'successModal', 'contactsModal', 'creditModal', 'privacyModal'];
+                modals.forEach(id => {
+                    const modal = document.getElementById(id);
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            };
+        });
+    </script>
+</body> 
+</html>
